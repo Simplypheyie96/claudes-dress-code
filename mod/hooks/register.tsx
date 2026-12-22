@@ -74,9 +74,27 @@ const land = async ($: EngineInterface, text: string, turnId: string) => {
   const n = (before?.n ?? 0) + (isSameTurn ? 0 : 1)
   await $.state.set({ ...final, id }, { n, isLatest: true })
   await $.state.set(latest, { id, n, turnId })
-  await $.store.set(await sizeKey($), n)
   const ids = (await $.state.get(chat)).value?.ids ?? []
   await keep($, { ids: [...ids.filter(one => one !== id), id].slice(-MOST), n })
+}
+
+// Boxes the replies a chat already has. `past:` holds what tools/find-old-replies.mjs found.
+const boxPast = async ($: EngineInterface, saved?: Chat) => {
+  const fromStore = async (key: string) => $.store.get(key).catch(() => undefined)
+  const now = finalTexts(await $.session.messages()).map(idOf)
+  const past = ((await fromStore(`past:${await $.session.id()}`)) ?? []) as string[]
+  const ids = [...new Set([...past, ...(saved?.ids ?? []), ...now])].slice(-MOST)
+  for (const [i, id] of ids.entries()) {
+    if (!(await $.state.get({ ...final, id })).value) await $.state.set({ ...final, id }, { n: i + 1, isLatest: false })
+  }
+  const { value: before } = await $.state.get(latest)
+  const id = before?.id ?? now.at(-1) ?? ids.at(-1)
+  if (!id) return
+  // Chats from before 0.5.4 kept their count in the store.
+  const n = Math.max(ids.length, before?.n ?? 0, saved?.n ?? 0, Number(await fromStore(await sizeKey($))) || 0)
+  await $.state.set({ ...final, id }, { n, isLatest: true })
+  await $.state.set(latest, { ...before, id, n })
+  await keep($, { ids, n })
 }
 
 const lookNow = async ($: EngineInterface) => (await $.state.get(look)).value ?? FIRST_LOOK
@@ -93,10 +111,10 @@ const wear = async ($: EngineInterface, next: Look) => {
 }
 
 const wearOwn = async ($: EngineInterface, next: Look) => {
-  await $.store.set(await lookKey($), next)
   await $.state.set(isOwn, true)
   await keep($, { look: next })
   await wear($, next)
+  await $.store.set(await lookKey($), next).catch(() => {}) // The chat itself keeps it too.
 }
 
 // Leaves the chats that have a look of their own alone, but the chat where it's pressed joins the rest.
@@ -187,32 +205,21 @@ export const register: Register = on => {
       argumentHint: '[crayon cherry] or [all crayon cherry]',
       immediate: true,
     }).catch(() => {}) // The look goes on without its command.
-    await $.state.set(hasFonts, await findFonts($))
-    await $.state.set(hasFiles, await findFiles($))
-    await $.state.set(own, await findOwn($))
-    await $.state.set(every, await readEvery($))
+    // The saved looks are one file that every open chat shares, so a read or a write can fail while another chat holds it.
+    // Nothing here may stop the rest: a chat without its saved look still gets its boxes.
     const { value: saved } = await $.state.get(chat)
-    const kept = ((await $.store.get(await lookKey($))) ?? saved?.look ?? undefined) as Look | undefined
-    if (kept) await $.store.set(await lookKey($), kept)
+    await boxPast($, saved).catch(() => {})
+    await $.state.set(hasFonts, await findFonts($).catch(() => false))
+    await $.state.set(hasFiles, await findFiles($).catch(() => false))
+    await $.state.set(own, await findOwn($).catch(() => ''))
+    await $.state.set(every, await readEvery($).catch(() => everyNow($)))
+    const stored = (await lookKey($).then(key => $.store.get(key)).catch(() => undefined)) as Look | undefined
+    const kept = stored ?? saved?.look ?? undefined
+    if (kept && !stored) await $.store.set(await lookKey($), kept).catch(() => {})
     await $.state.set(isOwn, kept !== undefined)
     await wear($, kept ?? (await everyNow($)))
+    await keep($, { look: kept ?? null })
     await $.clock.every(4000, () => follow($).catch(() => {}))
-
-    // Chats that already have replies: box the past ones too. `past:` holds what tools/find-old-replies.mjs found.
-    const now = finalTexts(await $.session.messages()).map(idOf)
-    const past = ((await $.store.get(`past:${await $.session.id()}`)) ?? []) as string[]
-    const ids = [...new Set([...past, ...(saved?.ids ?? []), ...now])].slice(-MOST)
-    for (const [i, id] of ids.entries()) {
-      if (!(await $.state.get({ ...final, id })).value) await $.state.set({ ...final, id }, { n: i + 1, isLatest: false })
-    }
-    const last = now.at(-1) ?? ids.at(-1)
-    const { value: before } = await $.state.get(latest)
-    const n = before?.n ?? Math.max(ids.length, saved?.n ?? 0, Number(await $.store.get(await sizeKey($))) || 0)
-    if (!before && last) {
-      await $.state.set({ ...final, id: last }, { n, isLatest: true })
-      await $.state.set(latest, { id: last, n })
-    }
-    await keep($, { ids, n, look: kept ?? null })
     return next(e)
   })
 

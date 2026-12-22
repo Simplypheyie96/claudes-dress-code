@@ -29,12 +29,19 @@ const write = async ($: any, index: number, more = {}) => {
 const end = { durationMs: 1, isAborted: false, turnId: '1', reason: 'answer' } as const
 
 // Stands for the engine. `chat` is the open chat's id, `kept` what earlier sessions saved.
-const setUp = async ($: any, on: any, rows: unknown[] = [], { chat = 's1', kept = new Map<string, unknown>(), sysname = 'Darwin', own = '', isRefused = false } = {}) => {
+const setUp = async ($: any, on: any, rows: unknown[] = [], { chat = 's1', kept = new Map<string, unknown>(), sysname = 'Darwin', own = '', isRefused = false, isLocked = false } = {}) => {
+  const open = () => {
+    if (isLocked) throw Error('another chat holds the store')
+  }
   const themes: any[] = []
   const copies: string[] = []
   on('session.id', () => ({ value: chat }))
-  on('store.get', (_: unknown, e: any) => ({ value: kept.get(e.key) }))
+  on('store.get', (_: unknown, e: any) => {
+    open()
+    return { value: kept.get(e.key) }
+  })
   on('store.set', (_: unknown, e: any) => {
+    open()
     kept.set(e.key, e.value)
     return { value: undefined }
   })
@@ -158,7 +165,12 @@ test('a new reply is boxed only once its turn ends, on every surface', async ($,
 })
 
 test('a box comes as soon as the answer is written, before the turn ends, and counts once', async ($, on) => {
-  const { kept } = await setUp($, on)
+  let count = 0
+  on('state.set', (_: unknown, e: any, next: any) => {
+    if (e.key === 'chat') count = e.value.n
+    return next(e)
+  })
+  await setUp($, on)
   steps = [
     { answer: 'Let me look.', ...tool, stopReason: 'tool_use' },
     { answer: 'Cut short.', stopReason: 'max_tokens' },
@@ -173,16 +185,16 @@ test('a box comes as soon as the answer is written, before the turn ends, and co
   expect(await isBoxed($, 'All set.')).toBe(false)
   await write($, 2)
   expect(await isBoxed($, 'All set.')).toBe(true)
-  expect(kept.get('size:s1')).toBe(1)
+  expect(count).toBe(1)
   await $.turn.complete({ ...end, answer: 'All set.' })
-  expect(kept.get('size:s1')).toBe(1)
+  expect(count).toBe(1)
   // A check sent Claude back to work in the same turn: still one reply.
   await write($, 3)
   expect(await isBoxed($, 'All set, and checked.')).toBe(true)
-  expect(kept.get('size:s1')).toBe(1)
+  expect(count).toBe(1)
   // The same words in the next turn are a new reply.
   await write($, 3, { turnId: '2' })
-  expect(kept.get('size:s1')).toBe(2)
+  expect(count).toBe(2)
 })
 
 test('the picker changes the colour, box and garden at once, and saves them for this chat', async ($, on) => {
@@ -469,6 +481,31 @@ test('every box moves on the newest reply, and stops when asked or for reduced m
   expect((kept.get('own:s1') as any).isStill).toBe(false)
   await pane.unmount()
   await reply.unmount()
+})
+
+test('a chat gets its boxes and colours even when the saved looks cannot be read or written', async ($, on) => {
+  const { themes } = await setUp($, on, [row('user', 'hi'), row('assistant', 'Done.')], { isLocked: true })
+  expect(await isBoxed($, 'Done.')).toBe(true)
+  expect(themes.length > 0).toBe(true)
+  steps = [{ answer: 'And again.' }]
+  await write($, 0)
+  expect(await isBoxed($, 'And again.')).toBe(true)
+  await ($ as any).command.run({ command: 'dress', args: 'crayon cherry' })
+  expect(themes.at(-1).colors).toEqual(paletteTheme(COLORS[0]!).theme)
+})
+
+test('a reload brings the count of drawings back up when the chat has more replies than it knew', async ($, on) => {
+  let count = 0
+  on('state.set', (_: unknown, e: any, next: any) => {
+    if (e.key === 'latest') count = e.value.n
+    return next(e)
+  })
+  const kept = new Map<string, unknown>()
+  await setUp($, on, [row('user', 'hi'), row('assistant', 'Now.')], { kept })
+  expect(count).toBe(1)
+  kept.set('past:s1', ['9-1f6l7u0', '9-1f6l7u1'])
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  expect(count).toBe(3)
 })
 
 test('an app that refuses the colours and the command still boxes replies and opens the picker', async ($, on) => {

@@ -70,7 +70,7 @@ Please read this part first. It is short.
 - **Only install plugins you trust.** A plugin is code that runs inside Claude on your computer, and that is true for this one too. All of its code is in the `mod/hooks` folder, so you can read it, or ask Claude to read it for you.
 - **You may see a warning when you install it.** Claude can’t fully check plugins that draw with code, so it says so. That is a good reason to look at the code first.
 - **What it reads:** the finished answers in your open chat, so it knows which one to put in a box. It has no code that sends anything over the internet.
-- **What it saves:** the look you picked, and how many answers each chat has. It keeps this on your own computer.
+- **What it saves:** the look you picked, how many answers each chat has, and a short code for each answer so its box can come back later. The code doesn’t contain any of your text. All of this stays on your own computer.
 - **What it adds:** three font files, and only if you press **Add the fonts**.
 - **It does not use up your Claude limit.** The app draws everything after the answer is finished.
 - **Turn off other themes first.** If you use another theme or reply box plugin, the two will draw on top of each other.
@@ -104,8 +104,7 @@ Please do it in this order:
 5. Run "claude plugin list" again and make sure dress-code is there and turned
    on. If something failed, show me the exact error and stop.
 6. Then tell me the steps that only I can do, one at a time:
-   - Send /reload-plugins, with nothing else in the message, in every chat
-     that is already open.
+   - Quit the Claude app and open it again. I only have to do this once.
    - Press "Change look" under the message box and pick a colour and a box.
    - If I want the extra fonts, walk me through the Fonts part of the README.
 
@@ -131,7 +130,9 @@ claude plugin install dress-code --marketplace Simplypheyie96/claudes-dress-code
 
 ### The last step, for all three
 
-Send `/reload-plugins` in every chat that is already open. It has to be the whole message, with nothing before or after it. New chats will have the plugin from the start.
+Quit the Claude app and open it again. All your chats will have the plugin, and you only do this once.
+
+If you’d rather keep the app open, send `/reload-plugins` in each open chat instead. It has to be the whole message, with nothing before or after it.
 
 You will know it worked when you see **Change look** in the row under the message box.
 
@@ -211,7 +212,7 @@ A Claude update can’t harm your messages. If an update stops part of a look fr
 
 ## Update it
 
-Run this, then quit the app and open it again:
+You don’t have to update. When you want the newest version, run this, then quit the app and open it again:
 
 ```
 claude plugin update dress-code@dress-code
