@@ -2,7 +2,13 @@
 // Run: node tools/make-palettes.mjs
 import { writeFileSync } from 'node:fs'
 import { makeColors } from '../mod/hooks/make-colors.js'
+import { cardOf } from '../mod/hooks/patterns.ts'
 
+const oklch = hex => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+  const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b)
+  return { L: .2104542553 * l + .793617785 * m - .0040720468 * s, C: Math.hypot(1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s) }
+}
 const hex = (L, C, H) => {
   const lin = c => {
     const a = c * Math.cos(H * Math.PI / 180), b = c * Math.sin(H * Math.PI / 180)
@@ -29,10 +35,21 @@ const LIST = [
   ['Rose', 2, [.6, .19], [.78, .13], 1.1], ['Cocoa', 52, [.4, .07], [.72, .07], .5], ['Sand', 85, [.55, .06], [.82, .06], .75], ['Ink', 265, [.3, .01], [.88, .008], .12],
 ]
 
+// By day blues and purples only show at a deeper shade than the rest: how strong the page and the box are.
+const DEEPER = { Teal: [.046, .062], Sky: [.052, .07], Cobalt: [.047, .074], Navy: [.041, .06], Lavender: [.046, .066], Grape: [.05, .072], Plum: [.042, .06] }
+
 let bad = 0
 const out = LIST.map(([name, h, al, ad, k]) => {
   const deep = name === 'Navy' ? 1.9 : 1
-  const light = { 'surface-0': hex(.925, .03 * k, h), 'surface-1': hex(.955, .02 * k, h), 'surface-2': hex(.982, .01 * k, h), 'text-primary': hex(.24, .03 * k, h), 'text-secondary': hex(.39, .035 * k, h), 'text-muted': hex(.47, .035 * k, h) }
+  const light = { 'surface-0': '', 'surface-1': '', 'surface-2': hex(.982, .01 * k, h), 'text-primary': hex(.24, .03 * k, h), 'text-secondary': hex(.39, .035 * k, h), 'text-muted': hex(.47, .035 * k, h) }
+  // The page (surface-1) and the sidebar (surface-0) by day are lighter shades of the reply box, so the box is always the deepest.
+  const box = oklch(cardOf({ anchors: light, accent: hex(al[0], al[1], h) }, true))
+  // Lemon's box is nearly as light as a page, so its page takes less of the colour to stay apart from it.
+  const strength = name === 'Lemon' ? .5 * box.C : Math.min(box.C, Math.max(.8 * box.C, .036 * k))
+  light['surface-0'] = hex(box.L + .3 * (.982 - box.L), strength, h)
+  light['surface-1'] = hex(box.L + .5 * (.982 - box.L), strength, h)
+  const [page, card] = DEEPER[name] ?? []
+  if (page) Object.assign(light, { 'surface-0': hex(.88, page * 1.1, h), 'surface-1': hex(.903, page, h), 'text-secondary': hex(.36, .035 * k, h), 'text-muted': hex(.435, .035 * k, h) })
   // Strong enough to show in the sidebar, which lets a fifth of black and some of the Mac's own grey through.
   const tint = i => (.038 + .003 * i) * k * deep
   const dark = { 'surface-0': hex(.205, tint(0), h), 'surface-1': hex(.235, tint(1), h), 'surface-2': hex(.263, tint(2), h), 'surface-3': hex(.288, tint(3), h), 'text-primary': hex(.945, .012 * k, h), 'text-secondary': hex(.83, .018 * k, h), 'text-muted': hex(.73, .022 * k, h) }
@@ -46,13 +63,13 @@ const out = LIST.map(([name, h, al, ad, k]) => {
   if (blocked.length) { bad++; console.log(name, blocked) }
   const pops = L => [h + 65, h - 75, h + 175].map(x => hex(L, .13, (x + 360) % 360))
   const mode = (anchors, i) => ({ anchors, accent: accent[i], pops: pops(i ? .74 : .79) })
-  return { id: name.toLowerCase(), name, light: mode(light, 0), dark: mode(dark, 1) }
+  return { id: name.toLowerCase(), name, light: { ...mode(light, 0), ...(card && { card: hex(.84, card, h) }) }, dark: mode(dark, 1) }
 })
 if (bad) process.exit(1)
 writeFileSync(new URL('../mod/hooks/colors.ts', import.meta.url), `// Written by tools/make-palettes.mjs. Change the recipe there, not here.
 
 export type Surface = 'surface-0' | 'surface-1' | 'surface-2' | 'text-primary' | 'text-secondary' | 'text-muted'
-export type Shade = { anchors: Record<Surface, string> & { 'surface-3'?: string }; accent: string; pops: readonly string[] }
+export type Shade = { anchors: Record<Surface, string> & { 'surface-3'?: string }; accent: string; pops: readonly string[]; card?: string }
 export type Palette = { id: string; name: string; light: Shade; dark: Shade }
 
 export const COLORS: readonly Palette[] = ${JSON.stringify(out, null, 2).replace(/"([a-z]+)":/g, '$1:').replaceAll('"', "'")}

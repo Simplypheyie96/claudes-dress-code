@@ -10,7 +10,8 @@ const gap = (a: string, b: string) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.
 
 export const mix = (a: string, b: string, t: number): `#${string}` => `#${[1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('')}`
 /** What fills a box. The app wants its light cards nearly white, so by day the box takes as much of the colour as still leaves faint words easy to read. */
-export const cardOf = ({ anchors, accent }: Shade, isLight: boolean) => {
+export const cardOf = ({ anchors, accent, card: chosen }: Shade, isLight: boolean) => {
+  if (chosen) return chosen as `#${string}`
   const card = anchors['surface-2'] as `#${string}`
   for (let t = isLight ? 0.28 : 0; t > 0; t -= 0.02) if (gap(mix(card, accent, t), anchors['text-muted']) >= 4.7) return mix(card, accent, t)
   return card

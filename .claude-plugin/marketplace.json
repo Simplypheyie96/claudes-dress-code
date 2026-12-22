@@ -1,5 +1,6 @@
 {
   "name": "dress-code",
+  "description": "The home of Claude’s Dress Code, looks for Claude Code in the desktop app.",
   "owner": { "name": "Claude’s Dress Code" },
   "plugins": [
     {

@@ -26,7 +26,7 @@ export const paletteTheme = ({ name, light, dark }: Palette) => {
     light: {
       ...mode(light),
       // Diff and pull request labels, darker than the app's own so they read on a tinted page.
-      git: { added: '#187a32', removed: '#b81c48', modified: '#75610f', merged: '#7350c4', closed: '#c42a20', conflicting: '#a04a10', draft: '#58645c' },
+      git: { added: '#166e2d', removed: '#b81c48', modified: '#705d0e', merged: '#6c4bb8', closed: '#b8271e', conflicting: '#9a470f', draft: '#56625a' },
     },
     dark: mode(dark),
   })

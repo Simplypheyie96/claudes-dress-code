@@ -1,7 +1,7 @@
 // Written by tools/make-palettes.mjs. Change the recipe there, not here.
 
 export type Surface = 'surface-0' | 'surface-1' | 'surface-2' | 'text-primary' | 'text-secondary' | 'text-muted'
-export type Shade = { anchors: Record<Surface, string> & { 'surface-3'?: string }; accent: string; pops: readonly string[] }
+export type Shade = { anchors: Record<Surface, string> & { 'surface-3'?: string }; accent: string; pops: readonly string[]; card?: string }
 export type Palette = { id: string; name: string; light: Shade; dark: Shade }
 
 export const COLORS: readonly Palette[] = [
@@ -10,8 +10,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Cherry',
     light: {
       anchors: {
-        'surface-0': '#feddde',
-        'surface-1': '#ffebeb',
+        'surface-0': '#fdd6d7',
+        'surface-1': '#ffdfe0',
         'surface-2': '#fef7f7',
         'text-primary': '#2e1819',
         'text-secondary': '#593c3d',
@@ -47,8 +47,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Brick',
     light: {
       anchors: {
-        'surface-0': '#f3e2dd',
-        'surface-1': '#f9edea',
+        'surface-0': '#f0dcd6',
+        'surface-1': '#f7e3dd',
         'surface-2': '#fdf8f6',
         'text-primary': '#281c19',
         'text-secondary': '#50413c',
@@ -84,8 +84,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Coral',
     light: {
       anchors: {
-        'surface-0': '#ffded6',
-        'surface-1': '#feece7',
+        'surface-0': '#ffd5cb',
+        'surface-1': '#ffdfd7',
         'surface-2': '#fef7f6',
         'text-primary': '#301812',
         'text-secondary': '#5c3c34',
@@ -121,8 +121,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Tangerine',
     light: {
       anchors: {
-        'surface-0': '#f9e1d1',
-        'surface-1': '#fdede2',
+        'surface-0': '#ffddc6',
+        'surface-1': '#ffe5d4',
         'surface-2': '#fff8f3',
         'text-primary': '#2c1b0f',
         'text-secondary': '#563f30',
@@ -158,8 +158,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Honey',
     light: {
       anchors: {
-        'surface-0': '#f5e4c9',
-        'surface-1': '#faeedc',
+        'surface-0': '#ffe5c0',
+        'surface-1': '#ffebcd',
         'surface-2': '#fef8ef',
         'text-primary': '#2a1d07',
         'text-secondary': '#534227',
@@ -195,8 +195,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Lemon',
     light: {
       anchors: {
-        'surface-0': '#eee8bf',
-        'surface-1': '#f5f1d6',
+        'surface-0': '#f6f2d3',
+        'surface-1': '#f9f4d6',
         'surface-2': '#fcfaec',
         'text-primary': '#251f00',
         'text-secondary': '#4d461a',
@@ -232,8 +232,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Lime',
     light: {
       anchors: {
-        'surface-0': '#deeccf',
-        'surface-1': '#ebf4e0',
+        'surface-0': '#dbf0c3',
+        'surface-1': '#e0f5c8',
         'surface-2': '#f6fbf1',
         'text-primary': '#19230c',
         'text-secondary': '#3d4a2d',
@@ -269,8 +269,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Fern',
     light: {
       anchors: {
-        'surface-0': '#daebe0',
-        'surface-1': '#e8f4ec',
+        'surface-0': '#d2e7d9',
+        'surface-1': '#d9eee0',
         'surface-2': '#f5fbf7',
         'text-primary': '#15231b',
         'text-secondary': '#394a3f',
@@ -306,8 +306,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Mint',
     light: {
       anchors: {
-        'surface-0': '#d0eee3',
-        'surface-1': '#e2f6ee',
+        'surface-0': '#c5e9dc',
+        'surface-1': '#ccf0e4',
         'surface-2': '#f2fcf8',
         'text-primary': '#0b251d',
         'text-secondary': '#2e4c42',
@@ -343,19 +343,20 @@ export const COLORS: readonly Palette[] = [
     name: 'Teal',
     light: {
       anchors: {
-        'surface-0': '#d1edec',
-        'surface-1': '#e2f4f4',
+        'surface-0': '#b1e2e2',
+        'surface-1': '#bde9e9',
         'surface-2': '#f2fbfb',
         'text-primary': '#0d2324',
-        'text-secondary': '#2f4b4b',
-        'text-muted': '#456161'
+        'text-secondary': '#274343',
+        'text-muted': '#3b5757'
       },
       accent: '#037879',
       pops: [
         '#94bbff',
         '#aec763',
         '#ff98a7'
-      ]
+      ],
+      card: '#9bd8d8'
     },
     dark: {
       anchors: {
@@ -380,19 +381,20 @@ export const COLORS: readonly Palette[] = [
     name: 'Sky',
     light: {
       anchors: {
-        'surface-0': '#d2ebf8',
-        'surface-1': '#e3f3fc',
+        'surface-0': '#b2dff7',
+        'surface-1': '#bde6fc',
         'surface-2': '#f4fafe',
         'text-primary': '#0e222c',
-        'text-secondary': '#314955',
-        'text-muted': '#465f6c'
+        'text-secondary': '#29414d',
+        'text-muted': '#3d5562'
       },
       accent: '#028cbc',
       pops: [
         '#c3aafe',
         '#6bd399',
         '#fe9f6f'
-      ]
+      ],
+      card: '#9cd3f1'
     },
     dark: {
       anchors: {
@@ -417,19 +419,20 @@ export const COLORS: readonly Palette[] = [
     name: 'Cobalt',
     light: {
       anchors: {
-        'surface-0': '#dbe7fc',
-        'surface-1': '#e9f1ff',
+        'surface-0': '#c5d8fb',
+        'surface-1': '#cfe0fe',
         'surface-2': '#f6f9ff',
         'text-primary': '#171f2e',
-        'text-secondary': '#3a4559',
-        'text-muted': '#505b70'
+        'text-secondary': '#333d51',
+        'text-muted': '#465166'
       },
       accent: '#1256d8',
       pops: [
         '#e79ce6',
         '#2ed5c8',
         '#e9af50'
-      ]
+      ],
+      card: '#b0cbfc'
     },
     dark: {
       anchors: {
@@ -454,19 +457,20 @@ export const COLORS: readonly Palette[] = [
     name: 'Navy',
     light: {
       anchors: {
-        'surface-0': '#e0e6f5',
-        'surface-1': '#ecf0fa',
+        'surface-0': '#cbd7f6',
+        'surface-1': '#d3dffb',
         'surface-2': '#f7f9fe',
         'text-primary': '#1b1f29',
-        'text-secondary': '#3f4553',
-        'text-muted': '#555b69'
+        'text-secondary': '#373d4a',
+        'text-muted': '#4b515f'
       },
       accent: '#23367b',
       pops: [
         '#ec9ade',
         '#25d4d1',
         '#e3b24d'
-      ]
+      ],
+      card: '#bacaf3'
     },
     dark: {
       anchors: {
@@ -491,19 +495,20 @@ export const COLORS: readonly Palette[] = [
     name: 'Lavender',
     light: {
       anchors: {
-        'surface-0': '#e7e3fa',
-        'surface-1': '#f1eefd',
+        'surface-0': '#d9d2f6',
+        'surface-1': '#e1dafb',
         'surface-2': '#f9f8fe',
         'text-primary': '#201c2d',
-        'text-secondary': '#464157',
-        'text-muted': '#5c576e'
+        'text-secondary': '#3e394f',
+        'text-muted': '#524d64'
       },
       accent: '#866ec5',
       pops: [
         '#fe96b7',
         '#3bcdf4',
         '#c0c257'
-      ]
+      ],
+      card: '#cdc3f2'
     },
     dark: {
       anchors: {
@@ -528,19 +533,20 @@ export const COLORS: readonly Palette[] = [
     name: 'Grape',
     light: {
       anchors: {
-        'surface-0': '#ebe1f8',
-        'surface-1': '#f3edfc',
+        'surface-0': '#e0cff5',
+        'surface-1': '#e6d7fa',
         'surface-2': '#faf8fe',
         'text-primary': '#231b2c',
-        'text-secondary': '#4a4056',
-        'text-muted': '#60566d'
+        'text-secondary': '#42384e',
+        'text-muted': '#564c62'
       },
       accent: '#792fb5',
       pops: [
         '#ff98a8',
         '#4fc9fe',
         '#b0c762'
-      ]
+      ],
+      card: '#d5bff1'
     },
     dark: {
       anchors: {
@@ -565,19 +571,20 @@ export const COLORS: readonly Palette[] = [
     name: 'Plum',
     light: {
       anchors: {
-        'surface-0': '#f2e0ed',
-        'surface-1': '#f8ecf5',
+        'surface-0': '#eccde4',
+        'surface-1': '#f2d5ea',
         'surface-2': '#fdf7fb',
         'text-primary': '#271a24',
-        'text-secondary': '#503f4c',
-        'text-muted': '#665462'
+        'text-secondary': '#483744',
+        'text-muted': '#5d4b58'
       },
       accent: '#78276b',
       pops: [
         '#ff9e7b',
         '#93bcff',
         '#79d28d'
-      ]
+      ],
+      card: '#e4bcda'
     },
     dark: {
       anchors: {
@@ -602,8 +609,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Rose',
     light: {
       anchors: {
-        'surface-0': '#fadee4',
-        'surface-1': '#feeaef',
+        'surface-0': '#fad4dd',
+        'surface-1': '#fedde5',
         'surface-2': '#fff7f8',
         'text-primary': '#2c181e',
         'text-secondary': '#573c43',
@@ -639,8 +646,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Cocoa',
     light: {
       anchors: {
-        'surface-0': '#efe4dd',
-        'surface-1': '#f6eeea',
+        'surface-0': '#e9ddd6',
+        'surface-1': '#f0e4dd',
         'surface-2': '#fcf8f6',
         'text-primary': '#251d19',
         'text-secondary': '#4d433d',
@@ -676,8 +683,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Sand',
     light: {
       anchors: {
-        'surface-0': '#ede5d6',
-        'surface-1': '#f5f0e5',
+        'surface-0': '#e6e0d1',
+        'surface-1': '#eee7d8',
         'surface-2': '#fbf9f4',
         'text-primary': '#241f13',
         'text-secondary': '#4b4435',
@@ -713,8 +720,8 @@ export const COLORS: readonly Palette[] = [
     name: 'Ink',
     light: {
       anchors: {
-        'surface-0': '#e5e6e9',
-        'surface-1': '#eff0f2',
+        'surface-0': '#e2e2e4',
+        'surface-1': '#e8e9ea',
         'surface-2': '#f9f9fa',
         'text-primary': '#1e1f21',
         'text-secondary': '#444547',
