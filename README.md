@@ -16,7 +16,7 @@ You can mix any of these:
 
 Jump to: [See the boxes](#see-the-boxes) · [Before you install](#before-you-install) · [Install it](#install-it) · [Use it](#use-it) · [Fonts](#fonts) · [Fix a problem](#fix-a-problem) · [Remove it](#remove-it)
 
-This is a fan project. It is not made or endorsed by Anthropic.
+This is an independent, open source plugin. It is not made or endorsed by Anthropic.
 
 ## See the boxes
 
