@@ -106,7 +106,7 @@ const FONTS = [
   ['JetBrains Mono', 'Every letter gets the same room.', 'tangerine', 'pixel', 4],
   ['Geist Mono', 'Code by day, chat by night.', 'grape', 'sparkle', 3],
 ]
-const fonts = `<section class="pic" id="fonts"><h2>Meet the 10 fonts</h2><main>${FONTS.map(([f, line, c, p, k], i) => `<div class="msg ${i % 2 ? 'r' : ''}" style="${vars(c, false)}"><div class="pal"><span>${little(p, c, false, 6).replace('<img', `<img style="margin-left:${-36 * k}px"`)}</span></div><div class="say2" style="font-variation-settings:'opsz' ${i === 9 ? 6 : (15.1 + i / 10).toFixed(1)}"><b>${f}</b><span>${line}</span></div></div>`).join('')}</main></section>`
+const fonts = `<section class="pic" id="fonts"><h2>See the 10 fonts</h2><main>${FONTS.map(([f, line, c, p, k], i) => `<div class="msg ${i % 2 ? 'r' : ''}" style="${vars(c, false)}"><div class="pal"><span>${little(p, c, false, 6).replace('<img', `<img style="margin-left:${-36 * k}px"`)}</span></div><div class="say2" style="font-variation-settings:'opsz' ${i === 9 ? 6 : (15.1 + i / 10).toFixed(1)}"><b>${f}</b><span>${line}</span></div></div>`).join('')}</main></section>`
 document.body.insertAdjacentHTML('beforeend', cover + moving + picker + fonts)
 
 // Save the icon, or one picture, as a PNG drawn by the browser itself.
