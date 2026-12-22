@@ -21,6 +21,11 @@ const PANE = {
 const row = (role: 'user' | 'assistant', text: string, more = {}) => ({ role, text, toolUses: [], ...more })
 const tool = { toolUses: [{ id: 't', name: 'Bash', input: {} }] }
 const result = { toolResults: [{ tool_use_id: 't', text: 'ok', isError: false, result: {} }] }
+// What the model answers at each step of a turn; `write` runs one.
+let steps: any[] = []
+const write = async ($: any, index: number, more = {}) => {
+  for await (const _ of $.turn.step({ turnId: '1', index, model: 'opus', messageCount: 1, ...more })) void _
+}
 const end = { durationMs: 1, isAborted: false, turnId: '1', reason: 'answer' } as const
 
 // Stands for the engine. `chat` is the open chat's id, `kept` what earlier sessions saved.
@@ -63,6 +68,10 @@ const setUp = async ($: any, on: any, rows: unknown[] = [], { chat = 's1', kept 
   const clock = mock.clock(on)
   on('session.start', (_: unknown, e: any) => ({ cwd: e.cwd }))
   on('turn.complete', (_: unknown, e: any) => ({ text: e.answer }))
+  on('turn.step', async function* (_: unknown, e: any) {
+    yield { kind: 'text', index: 0, text: steps[e.index].answer }
+    return { turnId: e.turnId, index: e.index, toolUses: [], stopReason: 'end_turn', usage: null, ...steps[e.index] }
+  })
   on('ui.render', ($: any, e: any) => {
     const { Text } = $.ui.resolve(e)
     return <Text>{e.props.text}</Text>
@@ -146,6 +155,34 @@ test('a new reply is boxed only once its turn ends, on every surface', async ($,
   for (const surface of ['terminal', 'desktop', 'vscode', 'mobile']) {
     expect(await isBoxed($, 'All set.', surface)).toBe(true)
   }
+})
+
+test('a box comes as soon as the answer is written, before the turn ends, and counts once', async ($, on) => {
+  const { kept } = await setUp($, on)
+  steps = [
+    { answer: 'Let me look.', ...tool, stopReason: 'tool_use' },
+    { answer: 'Cut short.', stopReason: 'max_tokens' },
+    { answer: 'All set.' },
+    { answer: 'All set, and checked.' },
+  ]
+  await write($, 0)
+  expect(await isBoxed($, 'Let me look.')).toBe(false)
+  await write($, 1)
+  expect(await isBoxed($, 'Cut short.')).toBe(false)
+  await write($, 2, { agentId: 'a' })
+  expect(await isBoxed($, 'All set.')).toBe(false)
+  await write($, 2)
+  expect(await isBoxed($, 'All set.')).toBe(true)
+  expect(kept.get('size:s1')).toBe(1)
+  await $.turn.complete({ ...end, answer: 'All set.' })
+  expect(kept.get('size:s1')).toBe(1)
+  // A check sent Claude back to work in the same turn: still one reply.
+  await write($, 3)
+  expect(await isBoxed($, 'All set, and checked.')).toBe(true)
+  expect(kept.get('size:s1')).toBe(1)
+  // The same words in the next turn are a new reply.
+  await write($, 3, { turnId: '2' })
+  expect(kept.get('size:s1')).toBe(2)
 })
 
 test('the picker changes the colour, box and garden at once, and saves them for this chat', async ($, on) => {

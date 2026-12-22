@@ -53,15 +53,18 @@ const sizeKey = async ($: EngineInterface) => `size:${await $.session.id()}`
 const lookKey = async ($: EngineInterface) => `own:${await $.session.id()}`
 
 // Only the newest reply holds the row of drawings; the one before it hands it over.
-const land = async ($: EngineInterface, text: string) => {
+// A turn can land twice, when it's written and when it ends, and counts once.
+const land = async ($: EngineInterface, text: string, turnId: string) => {
   const { value: before } = await $.state.get(latest)
   const id = idOf(text)
+  const isSameTurn = before?.turnId === turnId
+  if (isSameTurn && before?.id === id) return
   if (before && before.id !== id) {
     await $.state.set({ ...final, id: before.id }, { n: before.n, isLatest: false })
   }
-  const n = (before?.n ?? 0) + 1
+  const n = (before?.n ?? 0) + (isSameTurn ? 0 : 1)
   await $.state.set({ ...final, id }, { n, isLatest: true })
-  await $.state.set(latest, { id, n })
+  await $.state.set(latest, { id, n, turnId })
   await $.store.set(await sizeKey($), n)
 }
 
@@ -194,10 +197,20 @@ export const register: Register = on => {
     return next(e)
   })
 
-  // The box appears when the turn ends, so seeing it means "read now".
+  // The box appears once an answer is written and asks for no more tools. The turn itself ends later, after the person's
+  // own end-of-turn checks, which can take seconds.
+  on('turn.step', async function* ($, e, next) {
+    const step = yield* next(e)
+    if (e.agentId === undefined && step.stopReason === 'end_turn' && step.toolUses.length === 0 && step.answer.trim()) {
+      await land($, step.answer, e.turnId).catch(() => {}) // The end of the turn tries again.
+    }
+    return step
+  })
+
+  // Catches an answer the step above missed.
   on('turn.complete', async ($, e, next) => {
     if (e.agentId === undefined && e.reason === 'answer' && e.answer.trim()) {
-      await land($, e.answer)
+      await land($, e.answer, e.turnId)
     }
     return next(e)
   })

@@ -7,9 +7,10 @@ export type Reply = { n: number; isLatest: boolean }
 declare module 'claude-code' {
   interface PluginState {
     'dress-code': {
-      /** One value per final reply, by its text, set once its turn has ended. */
+      /** One value per final reply, by its text, set as soon as it's written. */
       final: StateFamily<Reply>
-      latest: { id: string; n: number }
+      /** `turnId` is missing on a reply from before this session. */
+      latest: { id: string; n: number; turnId?: string }
       /** What this chat wears now. */
       look: Look
       /** What every chat wears, unless it was given a look of its own. */
