@@ -115,8 +115,10 @@ Claude does the installing. You do the last few steps, because only you can pres
 
 ### 2. Do it in the app
 
+If you search for Claude’s Dress Code on the **Plugins** page, you won’t find it. It isn’t in that list yet, so you add it from GitHub instead:
+
 1. Press **+** beside the message box. Choose **Plugins**, then **Manage plugins**.
-2. Press **Add plugin**, then **Add marketplace**, then **Add from a repository**.
+2. Press **Add** at the top right. Choose **Add marketplace**, then **Add from a repository**.
 3. Type `Simplypheyie96/claudes-dress-code` and press **Sync**.
 4. Add **Claude’s Dress Code** from the list.
 
