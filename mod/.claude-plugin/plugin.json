@@ -1,0 +1,11 @@
+{
+  "name": "dress-code",
+  "displayName": "Claude’s Dress Code",
+  "version": "0.5.0",
+  "description": "Looks for the Claude app: 20 colours, 16 reply boxes and 10 fonts, mixed freely, with a different look for each chat.",
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Claude’s Dress Code"
+  }
+}

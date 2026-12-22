@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Claude’s Dress Code: pictures for the README</title>
+<style id="css">
+.pic{box-sizing:border-box;position:relative;overflow:hidden;width:1600px;font-family:Skin,system-ui,sans-serif;font-variation-settings:"opsz" 15.1;color:#221a16;background:#fff4e2;-webkit-font-smoothing:antialiased}
+.pic *{box-sizing:border-box;margin:0}
+.pic b,.pic h1,.pic h2{font-weight:700}
+#cover{height:800px;background:#2a2360;color:#fff}
+#cover .say{position:absolute;left:72px;top:0;bottom:0;width:430px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+#cover .say img{width:132px;height:132px;border-radius:30px}
+#cover h1{font-size:76px;line-height:.98;letter-spacing:-.045em}
+#cover .say p{font-size:23px;line-height:1.5}
+.win{position:absolute;left:540px;top:64px;width:1000px;height:800px;filter:drop-shadow(0 18px 40px rgb(20 10 50/.28))}
+.skin{position:absolute;inset:0;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:200px 1fr;background:var(--page);color:var(--ink);font-size:18px;line-height:29px}
+.side{background:var(--panel);padding:64px 18px;display:grid;gap:10px;align-content:start}
+.side i{display:block;height:34px;border-radius:9px;padding:12px 14px}
+.side i::before{content:"";display:block;height:10px;border-radius:5px;background:var(--ink);opacity:.2;width:var(--w)}
+.side i.on{background:color-mix(in srgb,var(--accent) 24%,var(--panel))}.side i.on::before{opacity:.75}
+.lights{position:absolute;left:20px;top:22px;display:flex;gap:9px}.lights u{width:13px;height:13px;border-radius:50%;background:var(--ink);opacity:.22}
+.chat{padding:44px 60px 0 48px;display:flex;flex-direction:column;gap:26px;min-width:0}
+.sent{align-self:flex-end;position:relative;isolation:isolate}.sent>i{position:absolute;inset:0;z-index:-1}
+.box{position:relative}.box>img{position:absolute;inset:0;width:100%;height:100%}.box>div{position:relative;display:grid;gap:14px}
+.box ul{padding-left:22px;display:grid;gap:6px}
+.write{margin-top:2px;height:62px;border-radius:18px;background:var(--card0);border:1.5px solid color-mix(in srgb,var(--ink) 16%,transparent);padding:16px 22px;opacity:.95}.write span{opacity:.5}
+.foot{display:flex;justify-content:space-between;font-size:15px;margin-top:-14px;padding:0 10px}.foot b{font-weight:600;padding:0 12px;border-radius:7px;background:color-mix(in srgb,var(--accent) 26%,var(--page))}
+#boxes{padding:64px 64px 60px;display:grid;gap:40px}
+.pic h2{font-size:44px;line-height:1.1;letter-spacing:-.035em}
+#boxes main{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tile{background:var(--page);color:var(--ink);border-radius:20px;padding:22px 20px 16px;display:grid;gap:12px;font-size:16px;line-height:24px;grid-template-rows:1fr auto}
+.tile .box{height:222px}.tile .box>div{height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px}.tile strong{font-weight:600;font-size:17px;text-align:center}
+#moving{padding:0;display:grid;gap:20px;background:none}
+.move{width:320px;height:304px;padding:14px;background:var(--page);color:var(--ink);border-radius:20px;font-size:18px;line-height:25px;display:flex;flex-direction:column;gap:14px}
+.move .sent{padding:12px 20px}.move .box{flex:1}.move .box>div{height:100%;display:flex;flex-direction:column;justify-content:center}.move strong{font-weight:700;font-size:22px;line-height:28px}.move .drawings{height:52px;margin-top:2px;width:180px}
+#picker{height:790px;padding:0;background:#dff3ea}
+#picker .win{left:72px;top:64px;width:1456px;height:900px}
+#picker .skin{grid-template-columns:200px 1fr 500px}
+.pane{border-left:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:44px 28px;display:grid;gap:22px;align-content:start;font-size:16px;line-height:24px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.btn{padding:7px 16px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);font-weight:600}.btn.on{background:var(--ink);color:var(--page)}
+.pat{width:138px;padding:7px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 16%,transparent);display:grid;gap:5px;font-size:13px;line-height:18px}.pat.on{border:2.5px solid var(--accent);padding:6px}.pat img{width:100%;display:block}
+#fonts{padding:64px 64px 72px;display:grid;gap:44px;background:#2a2360;color:#fff}
+#fonts main{display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px 0}
+#fonts main>div:nth-child(2n){margin-left:auto}
+.msg{display:flex;align-items:flex-end;gap:16px}.msg.r{flex-direction:row-reverse}
+.pal{flex:none;width:104px;height:104px;border-radius:50%;background:var(--page);display:grid;place-items:center;overflow:hidden}.pal span{width:36px;height:52px;overflow:hidden;transform:translateY(-6px) scale(1.7)}.pal img{display:block}
+.say2{position:relative;background:var(--page);color:var(--ink);border-radius:30px 30px 30px 8px;padding:22px 36px 26px;display:grid;gap:4px}.msg.r .say2{border-radius:30px 30px 8px 30px}
+.say2 b{font-size:50px;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}.say2 span{font-size:27px;line-height:1.45}
+</style></head><body style="margin:0;background:#888">
+<script type="module">
+import { COLORS, PATTERNS, cardOf, draw, rim, row, rowWidth, sent } from './mod.js'
+const icon = new URLSearchParams(location.search).get('icon') ?? '/preview/icon.svg'
+const uri = svg => `data:image/svg+xml,${encodeURIComponent(svg)}`
+const b64 = async path => { const b = new Uint8Array(await (await fetch(path)).arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s) }
+const faces = (await Promise.all([['Regular', 400], ['SemiBold', 600], ['Bold', 700]].map(async ([n, w]) => `@font-face{font-family:Skin;font-weight:${w};src:url(data:font/ttf;base64,${await b64(`/mod/fonts/DressCode-${n}.ttf`)})}`))).join('')
+document.head.append(Object.assign(document.createElement('style'), { id: 'faces', textContent: faces }))
+const iconUri = uri(await (await fetch(icon)).text())
+const color = id => COLORS.find(c => c.id === id), pattern = id => PATTERNS.find(p => p.id === id)
+const shade = (c, dark) => c[dark ? 'dark' : 'light']
+const vars = (id, dark) => { const s = shade(color(id), dark), a = s.anchors; return `--page:${a['surface-0']};--panel:${a['surface-1']};--card0:${a['surface-2']};--ink:${a['text-primary']};--accent:${s.accent};` }
+// The drawings follow the reader's light or dark setting; a picture has to pick one.
+const pin = (svg, dark) => { const m = svg.match(/<style>:root\{([^}]*)\}@media \(prefers-color-scheme:dark\)\{:root\{([^}]*)\}\}/); return m ? svg.replace(m[0], `<style>:root{${dark ? m[2] : m[1]}}`) : svg }
+// Shows the newest drawing fully grown.
+const STILL = '<style>*{animation:none!important}</style>'
+const art = (p, c, dark, small) => uri(pin(draw(pattern(p), color(c), small), dark))
+const little = (p, c, dark, n) => `<img src="${uri(pin(row(p, color(c), n), dark).replace(/<svg[^>]*>/, m => m + STILL))}" width="${rowWidth(n)}" height="52" alt="">`
+const frame = (p, c, dark) => {
+  const s = shade(color(c), dark), rule = sent(p, color(c)), card = cardOf(s, !dark), a = s.anchors
+  const ink = k => ({ 'bg-user-message': card, 'text-primary': a['text-primary'], 'fill-accent': s.accent, 'bg-accent': `color-mix(in srgb,${s.accent} 22%,${card})`, 'border-strong': `color-mix(in srgb,${a['text-primary']} 30%,${card})` })[k] ?? k
+  let css = `border-radius:${rule.radius ?? 0}px;`
+  if (rule.shadow) css += `filter:drop-shadow(${rule.shadow.x ?? 0}px ${rule.shadow.y ?? 0}px ${(rule.shadow.blur ?? 0) / 2}px ${ink(rule.shadow.color)});`
+  if (rule.fill) {
+    const { viewBox: v, slice, paths } = rule.fill.vector, cuts = [].concat(slice), k = cuts.length > 1 ? cuts : Array(4).fill(slice)
+    const pic = `<svg xmlns="http://www.w3.org/2000/svg" width="${v}" height="${v}">${paths.map(({ d, color: q, strokeWidth: w }) => w ? `<path d="${d}" fill="none" stroke="${ink(q)}" stroke-width="${w}"/>` : `<path d="${d}" fill="${ink(q)}" fill-rule="evenodd"/>`).join('')}</svg>`
+    css += `border-image:url('${uri(pic).replaceAll("'", '%27')}') ${k.join(' ')} fill / ${k.map(n => `${n}px`).join(' ')} stretch;`
+  } else css += `background:${card};box-shadow:inset 0 0 0 1px ${s.accent};`
+  return css.replaceAll('"', "'")
+}
+const SAY = 'Fix the sign-up page, please.'
+const chat = (p, c, dark, pad, n = 9) => `<div class="chat"><div class="sent" style="padding:19px 26px"><i style="${frame(p, c, dark)}"></i>${SAY}</div>
+<div class="box"><img src="${art(p, c, dark)}" alt=""><div style="padding:${pad}">
+<p>The sign-up page is fixed. The button works on phones now, and the form keeps what you typed if the connection drops.</p>
+<ul><li>Tested on a small phone, a tablet and a large screen</li><li>Nothing else on the page changed${n > 9 ? ', so old links still work' : ''}</li></ul><p><b>Want me to put it live?</b></p>${little(p, c, dark, n)}</div></div>
+<div class="write"><span>Type a message</span></div><div class="foot"><span>my-project&nbsp;&nbsp;&nbsp;main</span><b>Change look</b></div></div>`
+const side = '<div class="side"><span class="lights"><u></u><u></u><u></u></span>' + [70, 88, 56, 78, 64, 84, 50, 72].map((w, i) => `<i class="${i === 1 ? 'on' : ''}" style="--w:${w}%"></i>`).join('') + '</div>'
+
+const looks = [['drip', 'rose', false], ['sparkle', 'lavender', false], ['pixel', 'sky', false], ['neon', 'cobalt', true]]
+const cutsTop = [0, 450, 660, 850, 1300], lean = 150
+const cover = `<section class="pic" id="cover"><div class="say"><img src="${iconUri}" alt=""><h1>Claude’s<br>Dress<br>Code</h1><p>Give every Claude chat<br>its own look.</p><p>20 colours, 16 boxes, 10 fonts</p></div>
+<div class="win">${looks.map(([p, c, d], i) => `<div class="skin" style="${vars(c, d)}clip-path:polygon(${cutsTop[i]}px 0,${cutsTop[i + 1]}px 0,${i === 3 ? 1300 : cutsTop[i + 1] - lean}px 100%,${i ? cutsTop[i] - lean : 0}px 100%)">${side}${chat(p, c, d, '88px 52px 40px', 17)}</div>`).join('')}</div></section>`
+
+const wear = { crayon: ['tangerine'], leafy: ['fern', 1], plain: ['sand'], manga: ['cherry'], cut: ['teal', 1], wash: ['sky'], stitch: ['brick'], talk: ['grape', 1], pixel: ['mint'], neon: ['cobalt', 1], card: ['honey'], sparkle: ['plum', 1], notebook: ['lavender'], stamp: ['coral'], tape: ['navy', 1], drip: ['rose'] }
+const room = id => `${id === 'drip' ? 58 : id === 'notebook' ? 26 : 0}px 32px ${id === 'manga' ? 44 : 0}px`
+const moving = `<section class="pic" id="moving">${PATTERNS.map(({ id, name }) => { const [c, d = 0] = wear[id]; return `<div class="pic move" id="move-${id}" style="${vars(c, d)}"><div class="sent"><i style="${frame(id, c, d)}"></i>Is it fixed?</div><div class="box"><img src="${uri(pin(draw(pattern(id), color(c), undefined, true), d))}" alt=""><div style="padding:${room(id)}"><strong>${name}</strong><span>Yes, all done.</span><span class="drawings"></span></div></div></div>` }).join('')}</section>`
+
+const picker = `<section class="pic" id="picker"><div class="win"><div class="skin" style="${vars('mint', false)}">${side}${chat('stitch', 'mint', false, '58px 60px 52px')}
+<div class="pane"><b>Change the look of</b><div class="row" style="margin-top:-10px"><span class="btn on">✓ This chat</span><span class="btn">Every chat</span></div><div class="row"><span class="btn">Colour</span><span class="btn on">Box</span><span class="btn">Font</span></div>
+<div class="row">${PATTERNS.map(({ id, name }) => `<div class="pat ${id === 'stitch' ? 'on' : ''}"><img src="${art(id, 'mint', false, [136, 84])}" alt="">${id === 'stitch' ? '✓ ' : ''}${name}</div>`).join('')}</div></div></div></div></section>`
+
+const FONTS = [
+  ['Mona Sans Expanded', 'I’m the wide one. I like my space.', 'rose', 'drip', 4],
+  ['Inter', 'You’ve probably read me today.', 'sky', 'pixel', 0],
+  ['Geist', 'Clean, calm, never in a rush.', 'mint', 'cut', 1],
+  ['Figtree', 'Hi! Friendly and a little bit round!', 'honey', 'crayon', 3],
+  ['Hanken Grotesk', 'Serious job, soft corners.', 'lavender', 'sparkle', 1],
+  ['Instrument Sans', 'A bit slim, a bit stylish.', 'coral', 'manga', 3],
+  ['Lexend', 'I was made to be easy to read.', 'lime', 'pixel', 1],
+  ['Atkinson Hyperlegible Next', 'Tell 1, l and I apart? Easy.', 'teal', 'talk', 2],
+  ['JetBrains Mono', 'Every letter gets the same room.', 'tangerine', 'pixel', 4],
+  ['Geist Mono', 'Code by day, chat by night.', 'grape', 'sparkle', 3],
+]
+const fonts = `<section class="pic" id="fonts"><h2>Meet the 10 fonts</h2><main>${FONTS.map(([f, line, c, p, k], i) => `<div class="msg ${i % 2 ? 'r' : ''}" style="${vars(c, false)}"><div class="pal"><span>${little(p, c, false, 6).replace('<img', `<img style="margin-left:${-36 * k}px"`)}</span></div><div class="say2" style="font-variation-settings:'opsz' ${i === 9 ? 6 : (15.1 + i / 10).toFixed(1)}"><b>${f}</b><span>${line}</span></div></div>`).join('')}</main></section>`
+document.body.insertAdjacentHTML('beforeend', cover + moving + picker + fonts)
+
+// Save the icon, or one picture, as a PNG drawn by the browser itself.
+window.icon = async () => {
+  const img = new Image(1024, 1024); img.src = iconUri; await img.decode()
+  const canvas = Object.assign(document.createElement('canvas'), { width: 1024, height: 1024 })
+  canvas.getContext('2d').drawImage(img, 0, 0, 1024, 1024)
+  await fetch('/save/icon.png', { method: 'POST', body: await new Promise(r => canvas.toBlob(r, 'image/png')) })
+}
+const paint = async (id, scale, type) => {
+  await document.fonts.ready
+  const node = document.getElementById(id), { offsetWidth: w, offsetHeight: h } = node
+  const body = new XMLSerializer().serializeToString(node)
+  const css = document.getElementById('css').textContent + faces
+  const img = new Image(w * scale, h * scale)
+  img.src = uri(`<svg xmlns="http://www.w3.org/2000/svg" width="${w * scale}" height="${h * scale}" viewBox="0 0 ${w} ${h}"><style>${css.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</style><foreignObject width="${w}" height="${h}">${body}</foreignObject></svg>`)
+  await img.decode(); await new Promise(r => setTimeout(r, 400))
+  const canvas = Object.assign(document.createElement('canvas'), { width: w * scale, height: h * scale })
+  canvas.getContext('2d').drawImage(img, 0, 0); await new Promise(r => setTimeout(r, 200)); canvas.getContext('2d').drawImage(img, 0, 0)
+  return [await new Promise(r => canvas.toBlob(r, type, .9)), `${id} ${canvas.width}x${canvas.height}`]
+}
+const save = async (name, body, words) => { const blob = new Blob([body]); await fetch(`/save/${name}`, { method: 'POST', body: blob }); return `${words ?? name} ${Math.round(blob.size / 1024)} KB` }
+window.shoot = async (id, scale = 1) => { const [blob, words] = await paint(id, scale, 'image/png'); return save(`${id}.png`, blob, words) }
+
+// One box as a picture that moves by itself in a README: everything still is a flat picture, what moves is drawn over it.
+// GitHub runs no script, and "100vw" would mean the whole picture, so sizes are worked out here.
+const place = (svg, key, x, y, w, h) => {
+  const sized = svg
+    .replace(/(\d+)vw/g, (_, n) => `${n * w / 100}px`).replace(/(\d+)vh/g, (_, n) => `${n * h / 100}px`)
+    .replace(/ (x|y)="calc\(100% - ([\d.]+)px\)"/g, (_, side, n) => ` ${side}="${(side === 'x' ? w : h) - n}"`)
+    // Two drawings share one file, so each keeps its own names.
+    .replace(/ id="/g, ` id="${key}`).replace(/href="#/g, `href="#${key}`).replace(/url\(#/g, `url(#${key}`)
+    .replace(/class="([^"]+)"/g, (_, names) => `class="${names.split(' ').map(n => key + n).join(' ')}"`)
+    .replace(/<style>[\s\S]*?<\/style>/g, css => css.replace(/\.(?=[a-z])/g, `.${key}`).replace(/@keyframes /g, `@keyframes ${key}`).replace(/animation:(?!none)/g, `animation:${key}`))
+  return sized.replace(/<svg [^>]*>/, `<svg xmlns="http://www.w3.org/2000/svg" x="${x}" y="${y}" width="${w}" height="${h}">`)
+}
+window.move = async id => {
+  const [c, d = 0] = wear[id], node = document.getElementById(`move-${id}`), from = node.getBoundingClientRect()
+  const [blob] = await paint(`move-${id}`, 2, 'image/webp')
+  const still = await new Promise(r => { const file = new FileReader(); file.onload = () => r(file.result); file.readAsDataURL(blob) })
+  const [box, line] = ['.box', '.drawings'].map(q => { const b = node.querySelector(q).getBoundingClientRect(); return [b.left - from.left, b.top - from.top, b.width, b.height] })
+  return save(`${id}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 304" width="320" height="304"><image href="${still}" width="320" height="304"/>${place(pin(rim(id, color(c)), d), 'e', ...box)}${place(pin(row(id, color(c), 5), d), 'r', line[0], line[1], rowWidth(5), 52)}</svg>`)
+}
+document.title = 'ready'
+</script></body></html>

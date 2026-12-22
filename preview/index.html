@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude’s Dress Code: all the looks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Figtree:wght@400;600;700&family=Geist+Mono:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Geist:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&family=Instrument+Sans:wght@400;600;700&family=Inter:wght@400;600;700&family=Lexend:wght@400;600;700&family=Mona+Sans:wdth,wght@125,400;125,600;125,700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:120px}
+body{background:var(--page);color:var(--ink);font:400 15px/1.6 var(--font);font-stretch:var(--stretch,100%)}
+main,.bar>div{width:100%;max-width:1360px;margin:0 auto;padding-inline:32px}
+h1{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+h2{font-size:20px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+h3{font-size:15px;line-height:1.4;font-weight:600}
+.sub{color:var(--muted)}
+header{padding:32px 0 8px;display:grid;gap:4px}
+section{padding-block:32px}
+section>h2{margin-bottom:4px}
+section>.sub{margin-bottom:20px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:32px 28px;align-items:start}
+.boxes.two{grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr))}
+.item{display:grid;gap:10px;min-width:0}
+.edge{position:relative;display:grid}
+.edge>img.art{position:absolute;inset:0;width:100%;height:100%}
+.sent{position:relative;isolation:isolate;justify-self:end;max-width:85%}
+.sent i{position:absolute;inset:0;z-index:-1}
+.words{position:relative;display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
+.words ul{padding-left:20px}
+.garden{display:block;max-width:100%;height:52px;object-fit:contain;object-position:left}
+.bar{position:sticky;top:0;z-index:5;background:var(--panel);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
+.bar>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-block:10px}
+.dots{display:flex;flex-wrap:wrap;gap:2px}
+button,select{font:inherit;color:inherit}
+.dot{width:32px;height:32px;padding:5px;border:0;background:none;border-radius:50%;cursor:pointer}
+.dot i{display:block;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0/.15)}
+.dot[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.now{min-width:84px;font-weight:600}
+.tools{display:flex;gap:10px;margin-left:auto}
+.tools select,.tools button{height:44px;padding:0 16px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--card);font-size:16px;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.colours{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.colour{display:grid;grid-template-columns:1fr 1fr;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
+.colour[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent)}
+.half{padding:14px;display:grid;gap:10px;background:var(--p)}
+.half b{color:var(--i);font-weight:600}
+.half span{display:grid;gap:6px;padding:10px;border-radius:7px;background:var(--c)}
+.half u{display:block;height:5px;border-radius:3px;background:var(--i);opacity:.75}
+.half u:last-child{width:55%;background:var(--a);opacity:1;height:12px;border-radius:4px}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.font{display:grid;gap:8px;align-content:start;padding:20px;border:0;border-radius:12px;background:var(--card);text-align:left;cursor:pointer;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
+.font[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent)}
+.font strong{font-size:20px;line-height:1.3}
+@media(max-width:640px){main,.bar>div{padding-inline:16px}.dots{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.dot{flex:none;width:44px;height:44px;padding:9px}.tools{margin-left:0;flex:1 0 100%;min-width:0}.tools select{flex:1;min-width:0}}
+</style>
+</head>
+<body>
+<div class="bar"><div>
+  <div class="dots" role="group" aria-label="Colour"></div>
+  <span class="now" aria-live="polite"></span>
+  <div class="tools"><select aria-label="Font"></select><button type="button" id="mode"></button></div>
+</div></div>
+<main>
+  <header><h1>Claude’s Dress Code: all the looks</h1><p class="sub">Click any colour or font and every box below changes.</p></header>
+  <section><h2>16 reply boxes</h2><p class="sub">Each one collects its own little drawings, one for every reply, and frames the messages you send to match.</p><div class="boxes two"></div></section>
+  <section><h2>20 colours</h2><p class="sub">Light on the left, dark on the right.</p><div class="colours"></div></section>
+  <section><h2>10 fonts</h2><p class="sub">Click one to see it in every box.</p><div class="fonts"></div></section>
+</main>
+<script type="module">
+import { COLORS, PATTERNS, cardOf, draw, rim, row, rowName, rowWidth, sent } from './mod.js'
+
+const FONTS = ['Mona Sans', 'Inter', 'Geist', 'Figtree', 'Hanken Grotesk', 'Instrument Sans', 'Lexend', 'Atkinson Hyperlegible Next', 'JetBrains Mono', 'Geist Mono']
+const label = f => f === 'Mona Sans' ? 'Mona Sans Expanded' : f
+const stretch = f => f === 'Mona Sans' ? '125%' : '100%'
+const $ = q => document.querySelector(q)
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n }
+const now = { colour: 'Fern', font: 'Mona Sans', dark: matchMedia('(prefers-color-scheme: dark)').matches }
+const art = [], rows = [], bubbles = []
+
+const grid = $('.boxes')
+for (const p of PATTERNS) {
+  const img = el('img', { className: 'art', alt: '' })
+  const over = el('img', { className: 'art', alt: '' })
+  art.push([img, p, (one, color) => draw(one, color, undefined, true)], [over, p, (one, color) => rim(one.id, color)])
+  const words = el('div', { className: 'words', innerHTML: '<p>The sign-up page is fixed. The button now works on phones, and the form keeps what you typed if the connection drops.</p><ul><li>Tested on a small and a large screen</li><li>Nothing else on the page changed</li></ul><p>Want me to put it live?</p>' })
+  const [t, s, b] = p.pad
+  words.style.padding = `${t}px ${s}px ${b}px`
+  const little = el('img', { className: 'garden', alt: `9 ${rowName(p.id)}, one for each reply`, width: rowWidth(9), height: 52 })
+  rows.push([little, p])
+  words.append(little)
+  const bubble = el('p', { className: 'sent' }, el('i'), 'Fix the sign-up page, please.')
+  bubbles.push([bubble, p])
+  grid.append(el('div', { className: 'item' }, el('h3', { textContent: p.name }), bubble, el('div', { className: 'edge' }, img, over, words)))
+}
+for (const p of COLORS) {
+  const pick = () => { now.colour = p.name; paint() }
+  const dot = el('button', { type: 'button', className: 'dot', title: p.name, onclick: pick }, el('i')); dot.ariaLabel = p.name; dot.dataset.c = p.name; dot.firstChild.style.background = p.light.accent
+  $('.dots').append(dot)
+  const card = el('button', { type: 'button', className: 'colour', onclick: pick }); card.dataset.c = p.name
+  for (const m of [p.light, p.dark]) { const h = el('div', { className: 'half', innerHTML: `<b>${m === p.light ? p.name : '&nbsp;'}</b><span><u></u><u></u><u></u></span>` }); h.style.cssText = `--p:${m.anchors['surface-0']};--c:${cardOf(m, m === p.light)};--i:${m.anchors['text-primary']};--a:${m.accent}`; card.append(h) }
+  $('.colours').append(card)
+}
+for (const f of FONTS) {
+  $('select').append(el('option', { value: f, textContent: label(f) }))
+  const b = el('button', { type: 'button', className: 'font', onclick: () => { now.font = f; paint() } }, el('strong', { textContent: label(f) }), el('span', { textContent: 'The sign-up page is fixed. Tested on 2 screens at 10:45, and it took 0.8 seconds to load. Il1 O0 rn m' }))
+  b.dataset.f = f; b.style.fontFamily = `"${f}"`; b.style.fontStretch = stretch(f)
+  $('.fonts').append(b)
+}
+$('select').onchange = e => { now.font = e.target.value; paint() }
+$('#mode').onclick = () => { now.dark = !now.dark; paint() }
+
+// The app cuts the drawing in nine and frames the message with it; border-image does the same here.
+function dress(node, { fill, radius = 0, borderColor, borderWidth = 0, shadow, rotate = 0, paddingX, paddingTop, paddingBottom }, inks) {
+  const back = node.firstChild, ink = c => inks[c] ?? c
+  node.style = `padding:${paddingTop}px ${paddingX}px ${paddingBottom}px;transform:rotate(${rotate}deg)`
+  back.style = `border-radius:${radius}px`
+  if (shadow) back.style.filter = `drop-shadow(${shadow.x ?? 0}px ${shadow.y ?? 0}px ${(shadow.blur ?? 0) / 2}px ${ink(shadow.color)})`
+  if (!fill) return Object.assign(back.style, { background: inks['bg-user-message'], boxShadow: `inset 0 0 0 ${borderWidth}px ${ink(borderColor)}` })
+  const { viewBox, slice, paths } = fill.vector, cuts = [].concat(slice), s = cuts.length > 1 ? cuts : Array(4).fill(slice)
+  const art = `<svg xmlns="http://www.w3.org/2000/svg" width="${viewBox}" height="${viewBox}">${paths.map(({ d, color, strokeWidth }) => strokeWidth ? `<path d="${d}" fill="none" stroke="${ink(color)}" stroke-width="${strokeWidth}"/>` : `<path d="${d}" fill="${ink(color)}" fill-rule="evenodd"/>`).join('')}</svg>`
+  back.style.borderImage = `url("data:image/svg+xml,${encodeURIComponent(art)}") ${s.join(' ')} fill / ${s.map(n => `${n}px`).join(' ')}`
+}
+
+function paint() {
+  const color = COLORS.find(p => p.name === now.colour), { anchors, accent } = color[now.dark ? 'dark' : 'light'], root = document.documentElement
+  const c = { page: anchors['surface-0'], panel: anchors['surface-1'], card: anchors['surface-2'], ink: anchors['text-primary'], muted: anchors['text-muted'], accent }
+  root.style.colorScheme = now.dark ? 'dark' : 'light'
+  for (const k of ['page', 'panel', 'card', 'ink', 'muted', 'accent']) root.style.setProperty('--' + k, c[k])
+  root.style.setProperty('--font', `"${now.font}",system-ui,sans-serif`); root.style.setProperty('--stretch', stretch(now.font))
+  for (const [img, p, paintOne] of art) img.src = 'data:image/svg+xml,' + encodeURIComponent(paintOne(p, color))
+  const inks = { 'bg-user-message': cardOf(color[now.dark ? 'dark' : 'light'], !now.dark), 'text-primary': c.ink, 'fill-accent': accent, 'bg-accent': `color-mix(in srgb, ${accent} 22%, ${cardOf(color[now.dark ? 'dark' : 'light'], !now.dark)})`, 'border-strong': `color-mix(in srgb, ${c.ink} 30%, ${c.card})` }
+  for (const [node, p] of bubbles) dress(node, sent(p.id, color), inks)
+  for (const [img, p] of rows) img.src = 'data:image/svg+xml,' + encodeURIComponent(row(p.id, color, 9))
+  for (const n of document.querySelectorAll('[data-c]')) n.ariaPressed = n.dataset.c === now.colour
+  for (const n of document.querySelectorAll('[data-f]')) n.ariaPressed = n.dataset.f === now.font
+  $('.now').textContent = now.colour; $('select').value = now.font; $('#mode').textContent = now.dark ? 'Light' : 'Dark'
+}
+paint()
+</script>
+</body>
+</html>
