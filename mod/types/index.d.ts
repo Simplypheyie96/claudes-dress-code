@@ -4,6 +4,9 @@ export type Look = { color: string; pattern: string; font: string; hasGarden: bo
 /** A finished reply: its place in the chat, and whether it's the newest. */
 export type Reply = { n: number; isLatest: boolean }
 
+/** What stays with a chat when it is resumed, copied, rewound or compacted: its boxed replies, by `idOf`, how many there were, and its own look. */
+export type Chat = { ids: string[]; n: number; look: Look | null }
+
 declare module 'claude-code' {
   interface PluginState {
     'dress-code': {
@@ -11,6 +14,7 @@ declare module 'claude-code' {
       final: StateFamily<Reply>
       /** `turnId` is missing on a reply from before this session. */
       latest: { id: string; n: number; turnId?: string }
+      chat: Chat
       /** What this chat wears now. */
       look: Look
       /** What every chat wears, unless it was given a look of its own. */

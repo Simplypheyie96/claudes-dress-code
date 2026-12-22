@@ -1,6 +1,6 @@
 import type { EngineInterface, Register, SessionMessage } from 'claude-code'
 
-import type { Look } from '../types'
+import type { Chat, Look } from '../types'
 import { COLORS } from './colors.js'
 import type { Palette } from './colors.js'
 import { APP_FONT, FILES, FONTS, OWN, OWN_FILE, sample } from './fonts.js'
@@ -12,6 +12,7 @@ import { row, rowName, rowWidth } from './rows.js'
 const PANE = 'dress-code'
 const final = { plugin: 'dress-code', key: 'final' } as const
 const latest = { plugin: 'dress-code', key: 'latest' } as const
+const chat = { plugin: 'dress-code', key: 'chat' } as const
 const look = { plugin: 'dress-code', key: 'look' } as const
 const every = { plugin: 'dress-code', key: 'every' } as const
 const isOwn = { plugin: 'dress-code', key: 'isOwn' } as const
@@ -52,6 +53,14 @@ const sizeKey = async ($: EngineInterface) => `size:${await $.session.id()}`
 // One look is saved for every chat ('default'). A chat that was given its own look saves that under its own id.
 const lookKey = async ($: EngineInterface) => `own:${await $.session.id()}`
 
+// The transcript a chat starts with goes back to its last compaction only, and a rewind or a copy gives it a new id. So what
+// it needs to look the same again stays with the conversation itself.
+const MOST = 300
+const keep = async ($: EngineInterface, part: Partial<Chat>) => {
+  const { value } = await $.state.get(chat)
+  await $.state.set(chat, { ids: [], n: 0, look: null, ...value, ...part }, { lasts: 'transcript' }).catch(() => {})
+}
+
 // Only the newest reply holds the row of drawings; the one before it hands it over.
 // A turn can land twice, when it's written and when it ends, and counts once.
 const land = async ($: EngineInterface, text: string, turnId: string) => {
@@ -66,6 +75,8 @@ const land = async ($: EngineInterface, text: string, turnId: string) => {
   await $.state.set({ ...final, id }, { n, isLatest: true })
   await $.state.set(latest, { id, n, turnId })
   await $.store.set(await sizeKey($), n)
+  const ids = (await $.state.get(chat)).value?.ids ?? []
+  await keep($, { ids: [...ids.filter(one => one !== id), id].slice(-MOST), n })
 }
 
 const lookNow = async ($: EngineInterface) => (await $.state.get(look)).value ?? FIRST_LOOK
@@ -84,6 +95,7 @@ const wear = async ($: EngineInterface, next: Look) => {
 const wearOwn = async ($: EngineInterface, next: Look) => {
   await $.store.set(await lookKey($), next)
   await $.state.set(isOwn, true)
+  await keep($, { look: next })
   await wear($, next)
 }
 
@@ -93,6 +105,7 @@ const wearEverywhere = async ($: EngineInterface, next: Look) => {
   await $.state.set(every, next)
   await $.store.delete(await lookKey($))
   await $.state.set(isOwn, false)
+  await keep($, { look: null })
   await wear($, next)
 }
 
@@ -161,6 +174,9 @@ const THUMB = [136, 84] as const
 // The box's room is given in points; the app counts a Box's padding in cells of about 10 points, across and down.
 const cells = (points: number) => Math.round(points / 5) / 2
 
+// The row of drawings is 52 points tall, with some air above it.
+const ROW_ROOM = 68
+
 const openPicker = async ($: EngineInterface) => $.ui.open({ id: PANE, title: 'Claude’s Dress Code', focus: true })
 
 export const register: Register = on => {
@@ -175,25 +191,28 @@ export const register: Register = on => {
     await $.state.set(hasFiles, await findFiles($))
     await $.state.set(own, await findOwn($))
     await $.state.set(every, await readEvery($))
-    const kept = (await $.store.get(await lookKey($))) as Look | undefined
+    const { value: saved } = await $.state.get(chat)
+    const kept = ((await $.store.get(await lookKey($))) ?? saved?.look ?? undefined) as Look | undefined
+    if (kept) await $.store.set(await lookKey($), kept)
     await $.state.set(isOwn, kept !== undefined)
     await wear($, kept ?? (await everyNow($)))
     await $.clock.every(4000, () => follow($).catch(() => {}))
 
-    // Chats that already have replies: box the past ones too.
-    const { value: before } = await $.state.get(latest)
-    if (!before) {
-      const texts = finalTexts(await $.session.messages())
-      for (const [i, text] of texts.entries()) {
-        await $.state.set({ ...final, id: idOf(text) }, { n: i + 1, isLatest: false })
-      }
-      const last = texts.at(-1)
-      if (last) {
-        const n = Math.max(texts.length, Number(await $.store.get(await sizeKey($))) || 0)
-        await $.state.set({ ...final, id: idOf(last) }, { n, isLatest: true })
-        await $.state.set(latest, { id: idOf(last), n })
-      }
+    // Chats that already have replies: box the past ones too. `past:` holds what tools/find-old-replies.mjs found.
+    const now = finalTexts(await $.session.messages()).map(idOf)
+    const past = ((await $.store.get(`past:${await $.session.id()}`)) ?? []) as string[]
+    const ids = [...new Set([...past, ...(saved?.ids ?? []), ...now])].slice(-MOST)
+    for (const [i, id] of ids.entries()) {
+      if (!(await $.state.get({ ...final, id })).value) await $.state.set({ ...final, id }, { n: i + 1, isLatest: false })
     }
+    const last = now.at(-1) ?? ids.at(-1)
+    const { value: before } = await $.state.get(latest)
+    const n = before?.n ?? Math.max(ids.length, saved?.n ?? 0, Number(await $.store.get(await sizeKey($))) || 0)
+    if (!before && last) {
+      await $.state.set({ ...final, id: last }, { n, isLatest: true })
+      await $.state.set(latest, { id: last, n })
+    }
+    await keep($, { ids, n, look: kept ?? null })
     return next(e)
   })
 
@@ -404,8 +423,9 @@ export const register: Register = on => {
     const now = await lookNow($)
     const pattern = patternOf(now)
     const [top, sides, bottom] = pattern.pad
+    const hasRow = reply.isLatest && now.hasGarden
     return (
-      <Box flexDirection="column" paddingX={cells(sides)} paddingTop={cells(top)} paddingBottom={cells(bottom)}>
+      <Box flexDirection="column">
         <Box position="absolute" top={0} bottom={0} left={0} right={0} alignItems="stretch">
           <Svg source={draw(pattern, colorOf(now), undefined, reply.isLatest && !now.isStill)} alt="" width={4096} />
         </Box>
@@ -414,13 +434,17 @@ export const register: Register = on => {
             <Svg source={rim(pattern.id, colorOf(now))} alt="" width={4096} />
           </Box>
         )}
-        <Box flexDirection="column" gap="md">
-          {/* An absolute child lifts this Box above the edge drawing, so links stay clickable. */}
+        {hasRow && (
+          <Box position="absolute" top={0} bottom={0} left={0} right={0} alignItems="flex-end" paddingX={cells(sides)} paddingBottom={cells(bottom)}>
+            <Svg source={row(pattern.id, colorOf(now), reply.n, now.isStill)} alt={`${reply.n} ${rowName(pattern.id)}, one for each reply`} width={rowWidth(reply.n)} />
+          </Box>
+        )}
+        {/* The words' own Box fills the whole reply box and lies over every drawing. A drag that starts or ends on
+            anything else loses the selection, so the box's room is this Box's padding and nothing may sit beside it. */}
+        <Box flexDirection="column" paddingX={cells(sides)} paddingTop={cells(top)} paddingBottom={cells(bottom + (hasRow ? ROW_ROOM : 0))}>
+          {/* An absolute child lifts this Box above the drawings. */}
           <Box position="absolute" />
           {words}
-          {reply.isLatest && now.hasGarden && (
-            <Svg source={row(pattern.id, colorOf(now), reply.n, now.isStill)} alt={`${reply.n} ${rowName(pattern.id)}, one for each reply`} width={rowWidth(reply.n)} />
-          )}
         </Box>
       </Box>
     )

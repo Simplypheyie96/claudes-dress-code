@@ -202,6 +202,8 @@ test('the picker changes the colour, box and garden at once, and saves them for 
   expect((await reply.findAll({ type: 'Svg' })).length).toBe(2)
   expect((await reply.find({ type: 'Svg' }))?.props.source === before).toBe(false)
   expect(themes.at(-1).colors).toEqual(paletteTheme(COLORS[0]!).theme)
+  // Without a box rule for replies the app hides the highlight of selected words behind the box.
+  expect(themes.at(-1).style.AssistantMessage).toEqual({ padding: 0, paddingLeft: 4 })
   expect(kept.get('own:s1')).toEqual({ ...FIRST_LOOK, color: 'cherry', pattern: 'crayon', hasGarden: false })
   expect(kept.get('default')).toBe(undefined)
   expect(await pane.find({ type: 'Text', text: /✓ Crayon/ })).toBeDefined()
@@ -209,11 +211,72 @@ test('the picker changes the colour, box and garden at once, and saves them for 
   await pane.unmount()
 })
 
+test('the words can be selected from edge to edge: their Box holds all the room and lies over every drawing', async ($, on) => {
+  await setUp($, on, [row('user', 'hi'), row('assistant', 'One.')])
+  const reply = await $.ui.mount({ ...message('One.'), surface: 'desktop' })
+  const [outer, ...inside] = await reply.findAll({ type: 'Box' })
+  const words: any = inside.at(-2) // the last Box is the empty one that lifts it
+  for (const side of ['paddingX', 'paddingTop', 'paddingBottom', 'gap']) expect(outer!.props[side]).toBe(undefined)
+  for (const layer of inside.slice(0, -2)) expect(layer.props.position).toBe('absolute')
+  expect(words.props.position).toBe(undefined)
+  expect(words.props.paddingX > 0 && words.props.paddingTop > 0).toBe(true)
+  // Room for the row of drawings beneath the last line.
+  expect(words.props.paddingBottom > words.props.paddingTop + 5).toBe(true)
+  expect(JSON.stringify(words).includes('"Svg"')).toBe(false)
+  await reply.unmount()
+})
+
 test('a chat keeps its own look, whatever new chats start with', async ($, on) => {
   const own = { ...FIRST_LOOK, color: 'sky', pattern: 'pixel' }
   const { kept, themes } = await setUp($, on, [], { kept: new Map<string, unknown>([['own:s1', own], ['default', { ...FIRST_LOOK, color: 'plum' }]]) })
   expect(kept.get('own:s1')).toEqual(own)
   expect(themes.at(-1).colors).toEqual(paletteTheme(COLORS.find(one => one.id === 'sky')!).theme)
+})
+
+test('a copied, rewound or compacted chat keeps its old boxes, its drawings and its look', async ($, on) => {
+  const own = { ...FIRST_LOOK, color: 'sky', pattern: 'notebook' }
+  // What the first copy of the chat keeps with the conversation.
+  const held: any[] = []
+  on('state.set', (_: unknown, e: any, next: any) => {
+    if (e.key === 'chat') held.push(e)
+    return next(e)
+  })
+  const { kept } = await setUp($, on, [row('user', 'hi'), row('assistant', 'One.')], { kept: new Map<string, unknown>([['own:s1', own]]) })
+  steps = [{ answer: 'Two.' }]
+  await write($, 0)
+  const last = held.at(-1)
+  expect(last.lasts).toBe('transcript')
+  expect(last.value.ids.length).toBe(2)
+  expect(last.value.n).toBe(2)
+  expect(last.value.look).toEqual(own)
+  expect(kept.get('own:s1')).toEqual(own)
+})
+
+test('a chat that comes back under a new id finds its old boxes and look with the conversation', async ($, on) => {
+  const own = { ...FIRST_LOOK, color: 'sky', pattern: 'notebook' }
+  // The engine brings the kept value back before the session starts.
+  let isBack = true
+  on('state.get', (_: unknown, e: any, next: any) => (e.key === 'chat' && isBack ? { value: { value: { ids: ['9-1f6l7u0'], n: 7, look: own }, version: 1 } } : next(e)))
+  on('state.set', (_: unknown, e: any, next: any) => {
+    if (e.key === 'chat') isBack = false
+    return next(e)
+  })
+  const { kept } = await setUp($, on, [row('user', 'hi'), row('assistant', 'Now.')], { chat: 's2' })
+  expect(await isBoxed($, 'Long ago.')).toBe(true)
+  expect(await isBoxed($, 'Now.')).toBe(true)
+  expect(kept.get('own:s2')).toEqual(own)
+  const reply = await $.ui.mount({ ...message('Now.'), surface: 'desktop' })
+  const pictures = await reply.findAll({ type: 'Svg' })
+  expect(pictures.some(one => /^7 /.test(String(one.props.alt)))).toBe(true)
+  await reply.unmount()
+})
+
+test('replies found by the tool are boxed again, though the chat no longer remembers them', async ($, on) => {
+  // The id of "Long ago." as the tool writes it.
+  await setUp($, on, [row('user', 'hi'), row('assistant', 'Now.')], { kept: new Map<string, unknown>([['past:s1', ['9-1f6l7u0']]]) })
+  expect(await isBoxed($, 'Long ago.')).toBe(true)
+  expect(await isBoxed($, 'Now.')).toBe(true)
+  expect(await isBoxed($, 'Something else.')).toBe(false)
 })
 
 test('a chat with no look of its own wears the look of every chat', async ($, on) => {

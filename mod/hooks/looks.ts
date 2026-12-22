@@ -50,6 +50,10 @@ export async function paint($: EngineInterface, look: Look, hasFonts: boolean, o
     style: {
       ...typeStyle((look.font === OWN ? own !== '' : hasFonts) ? look.font : APP_FONT.id),
       UserMessage: sent(patternOf(look).id, color),
+      // The app paints the highlight of selected words behind the whole chat, where a reply box hides it. A reply
+      // with any box rule of its own is highlighted on the words instead. This one draws nothing: it only keeps the
+      // app's 4 points on the left.
+      AssistantMessage: { padding: 0, paddingLeft: 4 },
     },
   }
   // An app that can't restyle messages still gets the colours, and one that takes neither keeps its own.
