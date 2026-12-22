@@ -5,7 +5,7 @@
     {
       "name": "dress-code",
       "source": "./mod",
-      "description": "Looks for the Claude app: 20 colours, 16 reply boxes and 10 fonts, mixed freely, with a different look for each chat."
+      "description": "Looks for Claude Code in the desktop app: 20 colours, 16 reply boxes and 10 fonts, mixed freely, with a different look for each chat."
     }
   ]
 }

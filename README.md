@@ -2,7 +2,7 @@
 
 ![One chat wearing four looks: Sweet drip, Sparkle, Pixel and Neon corners](pictures/cover.png)
 
-Claude’s Dress Code is a free plugin that changes how your chats look in the Claude desktop app.
+Claude’s Dress Code is a free plugin that changes how your Claude Code chats look in the Claude desktop app. It works in the Code tab only, so your normal Claude chats stay the same.
 
 It does two useful things. It puts Claude’s final answer in a decorated box, so you can find it right away under all the steps Claude took to get there. And it lets you give each chat its own colour, box and font, so you can tell your chats apart at a glance.
 
@@ -66,7 +66,7 @@ These are the fonts:
 
 Please read this part first. It is short.
 
-- **It needs the Claude desktop app.** It works in the Code tab. In a terminal you only get a simple outline around the answer, because a terminal can’t show pictures. It was made and tested on a Mac.
+- **It is for Claude Code in the Claude desktop app.** It works in the Code tab, not in normal Claude chat. In a terminal you only get a simple outline around the answer, because a terminal can’t show pictures. It was made and tested on a Mac.
 - **Only install plugins you trust.** A plugin is code that runs inside Claude on your computer, and that is true for this one too. All of its code is in the `mod/hooks` folder, so you can read it, or ask Claude to read it for you.
 - **You may see a warning when you install it.** Claude can’t fully check plugins that draw with code, so it says so. That is a good reason to look at the code first.
 - **What it reads:** the finished answers in your open chat, so it knows which one to put in a box. It has no code that sends anything over the internet.
